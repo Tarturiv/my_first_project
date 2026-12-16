@@ -1,0 +1,22 @@
+{
+  "name": "database-practice",
+  "version": "1.0.0",
+  "description": "Практическая работа №22: Работа с базой данных (SQLite + Knex + Express)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "migrate": "knex migrate:latest",
+    "rollback": "knex migrate:rollback",
+    "seed": "knex seed:run",
+    "reset": "knex migrate:rollback --all && knex migrate:latest && knex seed:run",
+    "test": "node tests/api.test.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "knex": "^3.1.0",
+    "sqlite3": "^5.1.7"
+  },
+  "allowScripts": {
+    "sqlite3@5.1.7": true
+  }
+}
