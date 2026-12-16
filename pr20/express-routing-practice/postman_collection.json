@@ -1,0 +1,128 @@
+{
+  "info": {
+    "name": "PR20 Express Routing",
+    "description": "Коллекция запросов к API практической работы №20",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "Базовые",
+      "item": [
+        {
+          "name": "GET /",
+          "request": { "method": "GET", "url": "{{baseUrl}}/" }
+        },
+        {
+          "name": "GET /api/status",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/status" }
+        },
+        {
+          "name": "GET /health",
+          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+        }
+      ]
+    },
+    {
+      "name": "Пользователи",
+      "item": [
+        {
+          "name": "GET /api/users",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/users" }
+        },
+        {
+          "name": "GET /api/users?role=admin",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/users?role=admin" }
+        },
+        {
+          "name": "GET /api/users?search=Иван",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/users?search=Иван" }
+        },
+        {
+          "name": "GET /api/users/:id",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/users/1" }
+        },
+        {
+          "name": "POST /api/users",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Алексей Смирнов\",\n  \"email\": \"alex@example.com\",\n  \"role\": \"user\"\n}"
+            },
+            "url": "{{baseUrl}}/api/users"
+          }
+        },
+        {
+          "name": "PUT /api/users/:id",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Иван Обновлённый\",\n  \"role\": \"admin\"\n}"
+            },
+            "url": "{{baseUrl}}/api/users/1"
+          }
+        },
+        {
+          "name": "DELETE /api/users/:id",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/users/3" }
+        }
+      ]
+    },
+    {
+      "name": "Товары",
+      "item": [
+        {
+          "name": "GET /api/products",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/products" }
+        },
+        {
+          "name": "GET /api/products?category=electronics",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/products?category=electronics" }
+        },
+        {
+          "name": "GET /api/products?inStock=true",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/products?inStock=true" }
+        },
+        {
+          "name": "GET /api/products?minPrice=1000&maxPrice=40000",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/products?minPrice=1000&maxPrice=40000" }
+        },
+        {
+          "name": "GET /api/products/:id",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/products/1" }
+        },
+        {
+          "name": "POST /api/products",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Планшет\",\n  \"price\": 25000,\n  \"category\": \"electronics\",\n  \"inStock\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/products"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ошибки",
+      "item": [
+        {
+          "name": "404 — неизвестный маршрут",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/unknown" }
+        },
+        {
+          "name": "400 — неверный ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/users/abc" }
+        }
+      ]
+    }
+  ]
+}

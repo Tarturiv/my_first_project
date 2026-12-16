@@ -1,0 +1,17 @@
+{
+  "name": "rest-api-practice",
+  "version": "1.0.0",
+  "description": "Практическая работа №21 — REST API на Express",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

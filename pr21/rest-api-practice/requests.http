@@ -1,0 +1,77 @@
+### 1. Получить все книги
+GET http://localhost:3000/api/books
+
+### 2. Создать книгу
+POST http://localhost:3000/api/books
+Content-Type: application/json
+
+{
+  "title": "JavaScript для начинающих",
+  "author": "Иван Иванов",
+  "year": 2023,
+  "isbn": "123-456-789",
+  "genre": "Программирование"
+}
+
+### 3. Создать вторую книгу
+POST http://localhost:3000/api/books
+Content-Type: application/json
+
+{
+  "title": "Чистый код",
+  "author": "Роберт Мартин",
+  "year": 2008,
+  "isbn": "978-0132350884",
+  "genre": "Программирование"
+}
+
+### 4. Получить книгу по ID
+GET http://localhost:3000/api/books/1
+
+### 5. Фильтрация + пагинация
+GET http://localhost:3000/api/books?author=Иван&genre=Программирование&page=1&limit=10
+
+### 6. Фильтр по году
+GET http://localhost:3000/api/books?year=2023
+
+### 7. Полное обновление (PUT)
+PUT http://localhost:3000/api/books/1
+Content-Type: application/json
+
+{
+  "title": "Обновленное название",
+  "author": "Новый автор",
+  "year": 2024
+}
+
+### 8. Частичное обновление (PATCH)
+PATCH http://localhost:3000/api/books/1
+Content-Type: application/json
+
+{
+  "available": false
+}
+
+### 9. Удаление
+DELETE http://localhost:3000/api/books/1
+
+### 10. Ошибка валидации (400)
+POST http://localhost:3000/api/books
+Content-Type: application/json
+
+{
+  "title": ""
+}
+
+### 11. Дубликат ISBN (409)
+POST http://localhost:3000/api/books
+Content-Type: application/json
+
+{
+  "title": "Дубль",
+  "author": "Автор",
+  "isbn": "123-456-789"
+}
+
+### 12. Не найдено (404)
+GET http://localhost:3000/api/books/999
